@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <!DOCTYPE html>
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+
+<body class="page-normale">
+
+    <div class="dashboard-container">
+
+        <h2>Tableau de bord des universités</h2>
+
+        <div class="menu">
+            <a href="#page1" class="pnt">●</a>
+            <a href="#page2" class="pnt">●</a>
+            <a href="#page3" class="pnt">●</a>
+            <a href="#page4" class="pnt">●</a>
+        </div>
+        
+        <div id="page1" class="section">
+        <div class="kpis">
+            <div class="ligne_kpi">
+                <span class="nom_kpi">Universités :</span>
+                <span class="valeur_kpi">{{nbr_totale_universites}}</span>
+            </div>
+            <div class="ligne_kpi">
+                <span class="nom_kpi">Établissements :</span>
+                <span class="valeur_kpi">{{nbr_totale_etablissements}}</span>
+            </div>
+            <div class="ligne_kpi">
+                <span class="nom_kpi">Étudiants :</span>
+                <span class="valeur_kpi">{{nbr_totale_etudiants}}</span>
+            </div>
+            <div class="ligne_kpi">
+                <span class="nom_kpi">Enseignants :</span>
+                <span class="valeur_kpi">{{nbr_totale_enseignants}}</span>
+            </div>
+            <div class="ligne_kpi">
+                <span class="nom_kpi">Cours :</span>
+                <span class="valeur_kpi">{{nbr_totale_cours}}</span>
+            </div>
+        </div>
+
+        <div class="graph1">
+            <div class="card">
+                <h3>Analyse des performances universitaire selon le volume des étudiants :</h3>
+                {{ graph1 | safe }}
+            </div>
+            <div class="card">
+                <h3>Analyse des performances universitaire selon le volume de cours :</h3>
+                {{ graph2 | safe }}
+            </div>
+        </div>
+        </div>
+        
+        <div id="page2" class="section">
+        <div class="graph2">
+            <div class="card">
+                <h3>Les établissements les plus performants selon le volume de cours : </h3>
+                {{ graph3 | safe }}
+            </div>
+            <div class="card">
+                <h3>Les établissements les moins performants selon le volume de cours : </h3>
+                {{ graph5 | safe }}
+            </div>
+        </div>
+        </div>
+
+        <div id="page3" class="section">
+        <div class="graph3">
+            <div class="card">
+                <h3>Les établissements les plus performants selon le volume d'étudiants : </h3>
+                {{ graph4 | safe }}
+            </div>
+            <div class="card">
+                <h3>Les établissements les moins performants selon le volume d'étudiants : </h3>
+                {{ graph6 | safe }}
+            </div>
+        </div>
+        </div>
+
+        <div id="page4" class="section">
+        <div class="ratio">
+            <div class="card">
+                <h3>Analyse des ratios par Université : </h3>
+                <form method="post">
+                    <label>Choisir une Université : </label>
+                    <select name="universités">
+                        {% for u in universités %}
+                        <option value="{{u}}">{{u}}</option>
+                        {% endfor %}
+                    </select>
+                    <label>Choisir un indicateur : </label>
+                    <select name="indicateurs">
+                        <option value="ratio_étudiant_enseignant">Étudiants / Enseignants</option>
+                        <option value="ratio_étudiant_cours">Étudiants / Cours</option>
+                    </select>
+                    <button type="submit">Calculer</button>
+                </form>
+                {% if graph_ratio %}
+                {{ graph_ratio | safe }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+</body>
+</html> 

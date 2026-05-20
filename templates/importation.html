@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>importation</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">     
+</head>
+
+<body class="page-centrée">
+    <div class="importation-container">
+        <h2>Importer un fichier Excel</h2>
+
+        <form action="{{url_for('importation')}}" method="POST" enctype="multipart/form-data">  <!-- action="{{url_for('nettoyage')}}" :pour éxecuter la def nettoyage directemant après cliquer ur le bouton importer -->
+
+            <div class="input-group">
+                <label>Choisir un fichier Excel :</label>
+                <input type="file" name="fichier" required>
+            </div>
+
+            <button type="submit">Importer</button>
+
+        </form>
+
+        {% if m %}                            
+        <p class="error" >{{m}}</p>         
+        {% endif %}
+
+
+    </div>
+</body>
+</html> 
+
+
+

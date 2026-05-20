@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>nettoyage</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">     
+</head>
+
+<body class="page-normale">
+    <div class="nettoyage-container">
+
+        <h2>Transformation des données</h2>
+        {% if m %}
+        <p class="error">{{ m }}</p>
+        {% endif %}
+        
+
+
+        <h3>Données nettoyées :</h3>
+        <div class="table">{{ table_html | safe }}</div>              <!-- |safe : dit que ce contenu(table_html) est sur je veux qu'il soit interprété comme html cad sous forme d'un tableau  par exp <p>gras|safe</p> : le mot "gras" s'affichera en gras -->
+
+        <h3>Erreurs détectées :</h3>
+        <p class="count">Nombre d'erreurs:{{corrections|length}}</p>
+
+        {% if corrections|length==0 %}
+            <p class="success">Aucune erreur détectée</p>
+        {% else %}
+            <table class="error-table">
+                <tr>
+                    <th>ligne</th>                               <!--th:table header-->
+                    <th>colonne</th>
+                    <th>erreur</th>
+                    <th>correction</th>
+                </tr>
+                {% for c in corrections %}
+                <tr>
+                    <td>{{c.ligne}}</td>                         <!--td:table data-->
+                    <td>{{c.colonne}}</td>
+                    <td class="error-value">{{c.erreur}}</td>  
+                    <td class="correct-value">{{c.correction}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        
+
+        <form action="{{url_for('dashboard')}}" method="get" class="eya">     <!-- formulaire pour aller au dashboard en cliquant sur le bouton on ne l'écrit pas dans app.py car il vas terminer la fonction avant de retourner la page html -->
+            <button type="submit" class="btn-dashboard">Aller au Dashboard</button>
+        </form>
+        
+     </div>
+</body>
+</html>    

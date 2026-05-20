@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>authentification</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">      <!-- rel="stylesheet":une étiquette obligatoire pour dire c'est un CSS    url_for('..'):le chemin vers style.css -->
+</head>
+
+<body class="page-centrée">
+    <div class="login-container">
+
+        <div class="logo-section">          <!-- div:pour regrouper les éléments -->
+            <img src="{{url_for('static',filename='logoUVT.png')}}" alt="Logo UVT">     <!-- alt:un texte alternatif décrit le logo et on le voit si le logo ne s'affiche pas -->
+            <h2>Université Virtuelle de Tunis</h2>
+        </div>
+
+        <div class="line"></div>
+    
+        <h3>S'authentifier pour accéder aux statistiques :</h3>
+
+        <form method="POST">      
+            <div class="input-group">
+                <label>Email :</label>        <!-- label:utilisé pour décrire un champ de formulaire -->
+                <input type="text" name="Email" placeholder="Entrez votre email" required>    <!-- required=obligatoire -->
+            </div>
+
+            <div class="input-group">
+                <label>Mot de passe :</label>
+                <input type="password" name="Mot de passe" placeholder="Entrez votre mot de passe" required>      <!-- type="password":s'affiche (...) -->
+            </div>
+
+            <button type="submit">Se connecter</button>      <!-- submit:envoie le formulaire -->
+
+        </form>
+        {% if m %}                          <!--cad si m existe-->  
+        <p class="error" >{{m}}</p>         <!--<p>:paeagraphe   class="error" :sert à appliquer un style CSS spécifique-->
+        {% endif %}
+
+
+    </div>
+            
+</body>
+</html>
+

@@ -1,0 +1,457 @@
+.page-centrée{
+    font-family:'Times New Roman', Times, serif;                      /*définit la police du texte de toute la page*/
+    background:#fffbf4;                                             
+    height:100vh;                                                    /*la hauteur du body prend 100% de la fenetre vh:viewport height*/
+    display: flex;                                                    
+    justify-content: center;                                          /*centre le contenu horizontalement*/  
+    align-items: center;                                              /*centre le contenu verticalement*/
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                       /*ajouter un ombre*/
+    border: 2px solid #96d8ea;                                      /*ajouter un bordure*/
+    
+}
+.page-normale{
+    font-family:'Times New Roman', Times, serif;                      /*définit la police du texte de toute la page*/
+    background:#fffbf4;                                             
+    height:auto;                                                    /*la hauteur du body prend 100% de la fenetre vh:viewport height*/
+    display: flex;                                                    
+    justify-content: center;                                          /*centre le contenu horizontalement*/  
+    align-items: center;                                              /*centre le contenu verticalement*/
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                       /*ajouter un ombre*/
+    border: 2px solid #96d8ea;                                      /*ajouter un bordure*/
+}
+
+.login-container{
+    background:#fffbf4;                                            
+    padding: 50px;                                                  /*espace à l'intérieur de la boite*/
+    border-radius: 12px;                                            /*coin arrondis*/
+    width: 500px;                                                   /*largeur de la boite*/
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                      
+    border: 2px solid #96d8ea;
+}
+
+.login-container h3{
+    margin-bottom: 15px;                                            /*25px sont ajoutés en dessous de h3*/
+    color: #6c7e87;           
+    text-align: left;                                               /*texte aligné à gauche*/
+    font-size: 19px;
+    font-weight: 500;                                               /*le rugirux du texte*/
+
+}
+
+.line{
+    width: 100%;
+    margin-top: 15px;
+    background-color: #96d8ea;
+    height: 2px;                                          /*épaisseur de la ligne*/
+}
+
+
+.logo-section {
+    display: flex;                                        /*active le mode flex pour alighner les enfants(img et h2) sur la meme ligne*/
+    align-items:center;
+    justify-content: center;
+    gap: 20px;                                            /*ajoute un espace entre les éléments (png et h2) */                                
+    margin-top: -20px;                                    /*remonte la section de 20px pour rapprocher du haut*/
+}
+.logo-section img{
+    width: 150px;
+}
+.logo-section h2{
+    font-size: 20px;                                      /*taille du texte*/
+    color: #e0061c;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+
+
+.input-group{
+    text-align: left;
+}
+.input-group label{
+    font-size: 16px;
+    color: #6c7e87;
+    font-weight: 500;
+}
+.input-group input {
+    width: 100%;                                                     /*prend toute la largeur disponible de son parent*/
+    padding: 10px;                                                   /*espace à l'intérieur du champ*/
+    margin-top: 5px;                                                 
+    border-radius: 6px;                        
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+.input-group input:focus{                                            /*:focus:un élément CSS qui s'applique quant l'utilisateur tape (dans ce cas tape sur l'inpt*/
+    border-color: #4facfe;
+    outline: none;
+    box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+.login-container button{
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);  /*faire une dégradation du couleur*/
+    border: none;                                                 /*ne pas dessiner un bordure sinon il apparait noir*/
+    color:white;
+    font-weight: bold;                                            /*bold=gras*/
+    border-radius: 6px;
+    cursor: pointer;                                              /*le curseur devient une main au survol*/
+    transition: 0.3s;
+    margin: auto;
+}
+
+.login-container button:hover{                                    /*:hover:un élément CSS qui s'applique quand l'utilisateur passe la souris sur le bouton*/
+    transform: scale(1.05);                                       /*le bouton grandit légèrement 1.05(105%) quand on passes la souris*/
+    background: linear-gradient(to right,#007bff,#007bff);
+}
+
+.error {
+    color: pink;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.importation-container{
+    background:#fffbf4;                                            
+    padding: 50px;                                                  
+    border-radius: 12px;                                            
+    width: 500px;                                                  
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                      
+    border: 2px solid #96d8ea;
+}
+
+.importation-container h2{
+    margin-bottom: 15px;                                            
+    color: #00c6ff;           
+    text-align: left;                                               
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: -20px;                                               
+}
+
+.importation-container input[type="file"]{
+    margin-top: 10px;
+    padding: 15px;
+    width: 100%;
+}
+
+.importation-container button{
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);  
+    border: none;                                                 
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;                                              
+    transition: 0.3s;
+    margin: auto;
+    color: white;
+
+}
+
+.importation-container button:hover{                                    
+    transform: scale(1.05);                                       
+    background: linear-gradient(to right,#007bff,#007bff);
+}
+
+
+
+.nettoyage-container{
+    background:#fffbf4;                                            
+    padding: 50px;                                                  
+    border-radius: 12px;                                            
+    width: 70%;                                                  
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                      
+    border: 2px solid #96d8ea;
+}
+
+.nettoyage-container h2{
+    margin-bottom: 15px;                                            
+    color: #00c6ff;           
+    text-align: center;                                               
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: -20px;
+}
+
+.nettoyage-container h3{
+    margin-bottom: 15px;                                           
+    color: #6c7e87;       
+    text-align: left;                                               
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.table {
+    width: 100%;               /* :collapse 2cellules partagent la meme ligne de bordure /  :seperate  chasue cellule a sa propre bordureett il y a un espaces entre elles */
+    border-collapse: collapse;
+    text-align: center;
+}    
+
+.table th {
+    background: #d6f0ff;
+    color: #6c7e87;
+    border: 1px solid #6c7e87;
+    padding: 10px;
+    text-align: center;
+}
+
+.table td {
+    background: #eaf8ff;
+    color: #6c7e87;
+    border: 1px solid #6c7e87;
+    padding: 10px;
+    text-align: center;
+}
+
+.error-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.error-table th {
+    background: #ffd6d6;
+    color: #6c7e87;
+    border: 1px solid #6c7e87;
+    padding: 10px;
+
+}
+
+.error-table td {
+    background: #ffeaea;
+    color: #6c7e87;
+    border: 1px solid #6c7e87;
+    padding: 10px;
+}
+
+.error-value {
+    color: red;
+    font-weight: bold;
+}
+.correct-value {
+    color: green;
+    font-weight: bold;
+}
+
+
+.count {
+    color: red;
+    font-weight: bold;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
+
+
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f9;
+}
+
+.btn-dashboard {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);  
+    border: none;                                                 
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;                                              
+    transition: 0.3s;
+    margin-top: 20px;
+    color: white;
+}
+
+.btn-dashboard:hover{                                    
+    transform: scale(1.05);                                       
+    background: linear-gradient(to right,#007bff,#007bff);
+}
+
+
+.dashboard-container{
+    background:#fffbf4;                                            
+    padding: 50px;                                                  
+    border-radius: 12px;                                            
+    width: 90%;                                                  
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);                      
+    border: 2px solid #96d8ea;
+    margin: auto;
+}
+
+
+
+.dashboard-container h2{
+    margin-bottom: 15px;                                            
+    color: #00c6ff;           
+    text-align: center;                                               
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: -20px;
+
+}
+
+.kpis{
+    display: flex;                                      /*aligne les éléments horizontalement*/ 
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.nom_kpi{
+    font-size: 15px; 
+    font-weight: 500;                                         
+    color: #6c7e87;           
+    text-align: left;                                               
+    display: block;
+    
+    
+}
+
+.valeur_kpi{
+    font-size: 26px;
+    font-weight: 500;                                         
+    color: #6c7e87;           
+    text-align: center;                                               
+}
+.ligne_kpi{
+    flex: 1;                                     /*les éléments prends les meme espaces*/
+    padding: 15px;
+    background: #fffbf4;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    margin-bottom: 25px;
+}
+
+.dashboard-container h3{
+    margin-bottom: 15px;                                           
+    color: #6c7e87;           
+    text-align: left;                                               
+    font-size: 20px;
+    font-weight: 600;
+
+}
+.card{
+    width: 70%;
+    margin-top: 10px;
+
+}
+
+
+.dashboard-container label {
+    font-size: 16px;
+    color: #6c7e87;
+    font-weight: 500;
+}
+
+
+.dashboard-container select {
+    width: 100%;                                                     /*prend toute la largeur disponible de son parent*/
+    padding: 10px;                                                   /*espace à l'intérieur du champ*/
+    margin-top: 5px;                                                 
+    border-radius: 6px;                        
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+
+
+.dashboard-container button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4facfe, #00c6ff);  /*faire une dégradation du couleur*/
+    border: none;                                                 /*ne pas dessiner un bordure sinon il apparait noir*/
+    color:white;
+    font-weight: bold;                                            /*bold=gras*/
+    border-radius: 6px;
+    cursor: pointer;                                              /*le curseur devient une main au survol*/
+    transition: 0.3s;
+    margin: auto;
+}
+
+
+.dashboard-container button:hover {
+    transform: scale(1.05);                                       
+    background: linear-gradient(to right,#007bff,#007bff);
+}
+
+.graph1{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.graph2{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex: 1;
+    
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.graph3{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex: 1;
+    
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.ratio{
+    
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex: 1;
+    
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+
+}
+
+/* chaque page prend tout l'écran */
+.section {
+    height: 100vh;
+    padding: 20px;
+}
+
+/* scroll fluide */
+html {
+    scroll-behavior: smooth;
+}
+
+/* menu simple */
+.menu {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+.pnt{
+    color: #6c7e87;
+}
+.pnt:hover{
+    color: #eaf8ff;
+}
